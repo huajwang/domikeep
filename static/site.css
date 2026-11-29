@@ -206,3 +206,278 @@ button { margin-top: 14px; }
   .hero, .split { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
   .top, main, .site-footer { padding-left: 32px; padding-right: 32px; }
 }
+
+body[data-site="company"] {
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+body[data-site="company"] main {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body[data-site="company"] main > :not(.stage):not(.reel) {
+  box-sizing: border-box;
+  width: min(1080px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+body[data-site="company"] h1,
+body[data-site="company"] h2,
+body[data-site="company"] h3,
+body[data-site="company"] .mark {
+  font-family: var(--display);
+  font-weight: 550;
+}
+
+body[data-site="company"] .top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  color: #f6f3ec;
+  background: #14201b;
+}
+
+body[data-site="company"] .top.over {
+  margin-bottom: -82px;
+  background: rgba(12, 16, 14, 0.55);
+  backdrop-filter: blur(14px);
+}
+
+body[data-site="company"] .top .pill {
+  background: #f6f3ec;
+  color: #14201b;
+}
+
+body[data-site="company"] .mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  color: inherit;
+}
+
+body[data-site="company"] .mark-logo {
+  height: 58px;
+  width: auto;
+  animation: mark-in 0.85s ease both, mark-glow 3.8s ease-in-out 0.85s infinite;
+}
+
+body[data-site="company"] .mark-name {
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+body[data-site="company"] .mark:hover .mark-logo { transform: scale(1.06); }
+
+@keyframes mark-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mark-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(80, 150, 220, 0)); }
+  50% { filter: drop-shadow(0 0 8px rgba(90, 165, 235, 0.9)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-site="company"] .mark-logo { animation: none; }
+}
+
+body[data-site="company"] main:has(> .stage-lead) { padding-top: 0; }
+
+body[data-site="company"] .stage {
+  position: relative;
+  width: 100%;
+  margin-top: 28px;
+  margin-left: 0;
+  color: #f6f3ec;
+  scroll-margin-top: 12px;
+}
+
+body[data-site="company"] .stage + .stage,
+body[data-site="company"] .stage-lead { margin-top: 0; }
+
+body[data-site="company"] .stage img {
+  width: 100%;
+  height: 70vh;
+  min-height: 440px;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+body[data-site="company"] .stage-lead img {
+  height: min(88vh, 920px);
+}
+
+body[data-site="company"] .stage-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18vh 7vw 40px;
+  background: linear-gradient(to top, rgba(10, 14, 12, 0.82), rgba(10, 14, 12, 0.28) 58%, transparent);
+}
+
+body[data-site="company"] .stage-copy h1,
+body[data-site="company"] .stage-copy h2 {
+  max-width: 16ch;
+  color: #f6f3ec;
+  margin-bottom: 10px;
+}
+
+body[data-site="company"] .stage-copy p {
+  max-width: 38rem;
+  margin-top: 0;
+}
+
+body[data-site="company"] .stage-copy .eyebrow,
+body[data-site="company"] .stage-copy .lede,
+body[data-site="company"] .stage-copy .text-link {
+  color: #f6f3ec;
+}
+
+body[data-site="company"] .stage-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+body[data-site="company"] .stage-link:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+body[data-site="company"] .reel {
+  position: relative;
+  width: 100%;
+}
+
+body[data-site="company"] .reel-track {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+body[data-site="company"] .reel-track::-webkit-scrollbar { display: none; }
+
+body[data-site="company"] .reel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  margin-top: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+body[data-site="company"] .reel .stage img {
+  height: min(88vh, 920px);
+}
+
+body[data-site="company"] .reel-prev,
+body[data-site="company"] .reel-next,
+body[data-site="company"] .reel-dot {
+  margin-top: 0;
+  z-index: 2;
+}
+
+body[data-site="company"] .reel-prev,
+body[data-site="company"] .reel-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 16, 14, 0.5);
+  color: #f6f3ec;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+body[data-site="company"] .reel-prev { left: 18px; }
+
+body[data-site="company"] .reel-next { right: 18px; }
+
+body[data-site="company"] .reel-dots {
+  position: absolute;
+  right: 7vw;
+  bottom: 36px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+body[data-site="company"] .reel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(246, 243, 236, 0.45);
+}
+
+body[data-site="company"] .reel-dot[aria-current="true"] { background: #f6f3ec; }
+
+body[data-site="company"] .reel-prev:focus-visible,
+body[data-site="company"] .reel-next:focus-visible,
+body[data-site="company"] .reel-dot:focus-visible {
+  outline: 2px solid #f6f3ec;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-site="company"] .reel-track { scroll-behavior: auto; }
+}
+
+body[data-site="company"] #hub { scroll-margin-top: 84px; margin-top: 36px; }
+
+@media (min-width: 800px) {
+  body[data-site="company"] main > :not(.stage):not(.reel) {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  body[data-site="company"] .stage img,
+  body[data-site="company"] .stage-lead img,
+  body[data-site="company"] .reel .stage img {
+    height: 70vh;
+  }
+
+  body[data-site="company"] .stage-copy { padding: 16vh 22px 28px; }
+
+  body[data-site="company"] .top {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 8px;
+  }
+
+  body[data-site="company"] .top .links {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 8px 12px;
+  }
+
+  body[data-site="company"] .top.over {
+    margin-bottom: 0;
+    background: #14201b;
+  }
+}

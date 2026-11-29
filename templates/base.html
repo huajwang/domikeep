@@ -21,11 +21,14 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">
-    <p>Domikeep Technologies Inc.</p>
-    <p>
-      {% if contact_phone %}<a href="tel:{{ contact_phone }}">{{ contact_phone }}</a>{% endif %}
-      <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
-    </p>
+    {% block footer %}
+      <p>Domikeep Technologies Inc.</p>
+      <p>
+        {% if contact_phone %}<a href="tel:{{ contact_phone }}">{{ contact_phone }}</a>{% endif %}
+        <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+      </p>
+    {% endblock %}
   </footer>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

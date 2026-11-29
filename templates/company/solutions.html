@@ -2,27 +2,38 @@
 {% load static %}
 {% block title %}Solutions — Domikeep{% endblock %}
 {% block content %}
-  <h1>Solutions</h1>
-  <p class="lede">These are the parts of a home Domikeep sets up. They are offers, not a list of past clients.</p>
-  <article id="entry" class="story photo">
-    <img src="{% static 'photos/room-entry.jpg' %}" alt="">
-    <div class="pad">
-      <h2>Entry</h2>
-      <p>A lock, a doorbell camera, and a phone notification when the door opens. The lock still works from the keypad when the network is down.</p>
+  <div>
+    <h1>Solutions</h1>
+    <p class="lede">Whole-home automation, security, and light. These are offers, not a list of past clients.</p>
+  </div>
+
+  <section id="home" class="stage">
+    <img src="{% static 'photos/stage-home.jpg' %}" alt="A living room at dusk, with warm lamps and evening light in the windows.">
+    <div class="stage-copy">
+      <h2>Whole home</h2>
+      <p>Lights, locks, sensors, and scenes, coordinated from one hub in the house.</p>
     </div>
-  </article>
-  <article id="rooms" class="story photo">
-    <img src="{% static 'photos/room-living.jpg' %}" alt="">
-    <div class="pad">
-      <h2>Living spaces</h2>
-      <p>Lights and sensors for the rooms you actually use. A scene can turn the interior lights off when you leave.</p>
+  </section>
+
+  <section id="security" class="stage">
+    <img src="{% static 'photos/stage-security.jpg' %}" alt="A front door at dusk, with a porch light and a small doorbell camera.">
+    <div class="stage-copy">
+      <h2>Security</h2>
+      <p>A lock, a doorbell camera, and an alarm you can arm from the phone. The lock still works from the keypad when the network is down. Live video stays on the house system.</p>
     </div>
-  </article>
-  <article id="outside" class="story photo">
-    <img src="{% static 'photos/room-outside.jpg' %}" alt="">
-    <div class="pad">
-      <h2>Outside</h2>
-      <p>Cameras at the door and the driveway, with an alarm that can be armed from the phone. Live video stays on the house system.</p>
+  </section>
+
+  <section id="light" class="stage">
+    <img src="{% static 'photos/stage-lighting.jpg' %}" alt="A kitchen at night, lit by a ceiling cove and a strip under the cabinets.">
+    <div class="stage-copy">
+      <h2>Light</h2>
+      <p>Strips along the ceiling and under the cabinets. A scene can turn the interior lights off when you leave.</p>
     </div>
+  </section>
+
+  <article id="hub" class="story">
+    <h2>Our hub</h2>
+    <p>The hub is ours, including the ROCK 5T. It runs the lights, the locks, the cameras, and the scenes. The system stays in the home.</p>
+    <p><a class="pill" href="{% url 'products' %}">See the lineup</a></p>
   </article>
 {% endblock %}
