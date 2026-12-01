@@ -2,9 +2,12 @@
 {% load money %}
 {% block title %}Cart — Domikeep shop{% endblock %}
 {% block content %}
-  <h1>Cart</h1>
+  <header class="shop-intro">
+    <p class="eyebrow"><a href="{% url 'home' %}">Shop</a></p>
+    <h1>Cart</h1>
+  </header>
   {% if canceled %}
-    <p>Checkout was canceled. The cart is unchanged.</p>
+    <p class="shop-note">Checkout was canceled. The cart is unchanged.</p>
   {% endif %}
   {% if lines %}
     <table class="cart">
@@ -20,26 +23,28 @@
           <tr>
             <td><a href="{% url 'product' line.product.slug %}">{{ line.product.name }}</a></td>
             <td>
-              <form method="post" action="{% url 'cart_update' line.product.id %}">
+              <form class="qty" method="post" action="{% url 'cart_update' line.product.id %}">
                 {% csrf_token %}
                 <label class="visually-hidden" for="qty-{{ line.product.id }}">Quantity for {{ line.product.name }}</label>
                 <input id="qty-{{ line.product.id }}" name="quantity" type="number" min="0" max="99" value="{{ line.quantity }}">
                 <button type="submit">Update</button>
               </form>
             </td>
-            <td>{{ line.line_total|cad }}</td>
+            <td class="num">{{ line.line_total|cad }}</td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
-    <p>Subtotal {{ subtotal|cad }}</p>
-    <p>Shipping {{ shipping|cad }}</p>
-    <p class="price">Total {{ total|cad }}</p>
-    <p>Tax is added when Domikeep’s GST/HST setup is connected to Stripe Tax.</p>
-    <form method="post" action="{% url 'checkout' %}">
-      {% csrf_token %}
-      <button type="submit">Checkout</button>
-    </form>
+    <section class="cart-summary">
+      <p><span>Subtotal</span><span>{{ subtotal|cad }}</span></p>
+      <p><span>Shipping</span><span>{{ shipping|cad }}</span></p>
+      <p class="price"><span>Total</span><span>{{ total|cad }}</span></p>
+      <p class="shop-note">Tax is added when Domikeep’s GST/HST setup is connected to Stripe Tax.</p>
+      <form method="post" action="{% url 'checkout' %}">
+        {% csrf_token %}
+        <button type="submit">Checkout</button>
+      </form>
+    </section>
   {% else %}
     <p>The cart is empty.</p>
     <a class="pill" href="{% url 'home' %}">Browse categories</a>

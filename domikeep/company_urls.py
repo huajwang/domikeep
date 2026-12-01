@@ -17,6 +17,7 @@ urlpatterns = [
     path("solutions/", views.solutions, name="solutions"),
     path("support/", views.support, name="support"),
     path("about/", views.about, name="about"),
+    path("notes/<slug:slug>/", views.note, name="note"),
     path("admin/", admin.site.urls),
 ]
 

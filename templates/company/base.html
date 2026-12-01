@@ -15,13 +15,3 @@
     </nav>
   </header>
 {% endblock %}
-{% block footer %}
-  <div>
-    <p>Domikeep Technologies Inc.</p>
-    <p>Whole-home automation, security, light, and a hub we build.</p>
-  </div>
-  <p>
-    {% if contact_phone %}<a href="tel:{{ contact_phone }}">{{ contact_phone }}</a>{% endif %}
-    <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
-  </p>
-{% endblock %}

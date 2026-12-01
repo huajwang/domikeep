@@ -3,8 +3,9 @@ from django.core.management.base import BaseCommand
 from catalog.models import Category
 
 CATEGORIES = (
+    ("Hubs", "hubs", 0),
     ("Cameras", "cameras", 10),
-    ("Alarms", "alarms", 20),
+    ("Video doorbells", "video-doorbells", 20),
     ("Locks", "locks", 30),
     ("Lighting", "lighting", 40),
     ("Services", "services", 50),

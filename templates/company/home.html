@@ -1,5 +1,5 @@
 {% extends "company/base.html" %}
-{% load static %}
+{% load static money %}
 {% block title %}Domikeep Technologies Inc.{% endblock %}
 {% block header_mode %}over{% endblock %}
 {% block content %}
@@ -55,19 +55,6 @@
     </div>
   </section>
 
-  {% if featured %}
-    <section class="band">
-      <a class="card photo featured" href="{% url 'product' featured.category.slug featured.slug %}">
-        {% include "includes/shot.html" with product=featured %}
-        <div class="pad">
-          <p class="eyebrow">Featured</p>
-          <h2>{{ featured.name }}</h2>
-          <p>{{ featured.summary }}</p>
-        </div>
-      </a>
-    </section>
-  {% endif %}
-
   <section class="band">
     <h2>Lineup</h2>
     <div class="cards">
@@ -75,6 +62,40 @@
         <a class="card photo" href="{% url 'category' category.slug %}">
           {% include "includes/category_photo.html" with category=category %}
           <div class="pad"><h3>{{ category.name }}</h3></div>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="advantage">
+    <div class="advantage-inner">
+      <div>
+        <h2>What stays with Domikeep</h2>
+        <p>The hub is ours. The shop is in Canada. Support stays with the company.</p>
+        <ul>
+          <li>A hub we build, including the ROCK 5T</li>
+          <li>The system stays in the house, and live video stays with it</li>
+          <li>Canadian prices, stock, and shipping</li>
+          <li>Goods ship in Canada for {{ flat_shipping_cents|cad }}. Orders from {{ free_shipping_cents|cad }} ship free</li>
+          <li>Warranty help with the manufacturer</li>
+          <li>A return arranged for an unused item</li>
+          <li>Installation quoted, not dropped in a box</li>
+        </ul>
+      </div>
+      <img src="{% static 'photos/advantage-bench.jpg' %}" alt="A matte hub, a coiled light strip, and a keypad lock on a wood bench by a window.">
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Notes</h2>
+    <div class="cards notes">
+      {% for note in notes %}
+        <a class="card photo" href="{% url 'note' note.slug %}">
+          <img src="{% static note.image %}" alt="{{ note.alt }}">
+          <div class="pad">
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.summary }}</p>
+          </div>
         </a>
       {% endfor %}
     </div>

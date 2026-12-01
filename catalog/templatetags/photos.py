@@ -2,7 +2,7 @@ from django import template
 
 register = template.Library()
 
-_KNOWN = {"cameras", "alarms", "locks", "lighting", "services"}
+_KNOWN = {"hubs", "cameras", "video-doorbells", "locks", "lighting", "services", "trackers"}
 
 
 @register.simple_tag

@@ -2,15 +2,18 @@
 {% load money %}
 {% block title %}{{ category.name }} — Domikeep shop{% endblock %}
 {% block content %}
-  <div class="split intro">
-    <div>
+  <header class="shop-intro">
+    <p class="eyebrow">Shop</p>
+    <div class="shop-intro-row">
       <h1>{{ category.name }}</h1>
-      {% if not products %}
-        <p>Nothing in {{ category.name }} is published yet.</p>
+      {% if products %}
+        <p class="shop-count">{{ products|length }} {% if products|length == 1 %}item{% else %}items{% endif %}</p>
       {% endif %}
     </div>
-    {% include "includes/category_photo.html" with category=category %}
-  </div>
+    {% if not products %}
+      <p class="shop-note">Nothing in {{ category.name }} is published yet.</p>
+    {% endif %}
+  </header>
   {% if products %}
     <div class="cards">
       {% for product in products %}

@@ -1,15 +1,13 @@
 {% extends "shop/base.html" %}
-{% load money static %}
+{% load money %}
 {% block title %}Shop — Domikeep{% endblock %}
 {% block content %}
-  <section class="hero">
-    <div>
-      <h1>Shop</h1>
-      <p class="lede">Devices in Canadian dollars, before tax. Services are quoted.</p>
-      <p>Shipping in Canada is {{ flat_shipping_cents|cad }}. Free from {{ free_shipping_cents|cad }}.</p>
-    </div>
-    <img class="hero-photo" src="{% static 'photos/hero-home.jpg' %}" alt="Front door of a house in late afternoon light.">
-  </section>
+  <header class="shop-intro">
+    <p class="eyebrow">Domikeep</p>
+    <h1>Shop</h1>
+    <p class="lede">Devices in Canadian dollars, before tax. Services are quoted.</p>
+    <p class="shop-note">Shipping in Canada is {{ flat_shipping_cents|cad }}. Free from {{ free_shipping_cents|cad }}.</p>
+  </header>
   <div class="cards">
     {% for category in categories %}
       <a class="card photo" href="{% url 'category' category.slug %}">

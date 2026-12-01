@@ -7,7 +7,7 @@ class CategorySeedTests(TestCase):
     def test_empty_categories_are_created(self):
         self.assertEqual(
             list(Category.objects.order_by("sort_order").values_list("slug", flat=True)),
-            ["cameras", "alarms", "locks", "lighting", "services"],
+            ["hubs", "cameras", "video-doorbells", "locks", "lighting", "services"],
         )
 
 
@@ -15,8 +15,17 @@ class HostRoutingTests(TestCase):
     def test_company_and_shop_homes(self):
         company = Client()
         shop = Client()
-        self.assertContains(company.get("/", HTTP_HOST="localhost"), "Domikeep Technologies Inc.")
-        self.assertContains(shop.get("/", HTTP_HOST="emall.localhost"), "Devices in Canadian dollars")
+        company_home = company.get("/", HTTP_HOST="localhost")
+        shop_home = shop.get("/", HTTP_HOST="emall.localhost")
+        self.assertContains(company_home, "Domikeep Technologies Inc.")
+        self.assertContains(company_home, "https://www.youtube.com/channel/UC4fFvG7XY1Cyol2x4HYvruw")
+        self.assertNotContains(company_home, "youtube.com/@domikeep_tech")
+        self.assertContains(company_home, "https://www.facebook.com/profile.php?id=61597001645167")
+        self.assertContains(company_home, "https://www.instagram.com/domikeep/")
+        self.assertContains(company_home, "https://www.tiktok.com/@domikeep")
+        self.assertNotContains(company_home, "LinkedIn")
+        self.assertContains(shop_home, "Devices in Canadian dollars")
+        self.assertContains(shop_home, "https://www.youtube.com/channel/UC4fFvG7XY1Cyol2x4HYvruw")
 
     def test_www_redirects_to_apex(self):
         response = Client().get("/about/", HTTP_HOST="www.domikeep.com")
